@@ -1,0 +1,245 @@
+/* Profile page */
+
+.profile-page {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.icon { flex-shrink: 0; }
+
+/* ---- User card ---- */
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 2rem;
+}
+
+.profile-card__avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.profile-card__info { flex: 1; min-width: 0; }
+
+.profile-card__name {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.profile-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+}
+
+.profile-card__action { min-height: 40px; display: inline-flex; align-items: center; }
+
+/* ---- Stats ---- */
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.stat-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    transition: box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    box-shadow: 0 1px 2px rgb(15 15 15 / 0.04), 0 4px 12px rgb(15 15 15 / 0.05);
+}
+
+.stat-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-light);
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+}
+
+.stat-card__label { font-size: 0.85rem; color: var(--ink-muted); }
+
+.stat-card__value {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1.2;
+}
+
+/* ---- Panels ---- */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.panel {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+}
+
+.panel__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    padding: 2rem 1rem;
+    background: var(--paper);
+    border-radius: var(--radius-sm);
+}
+
+/* ---- Category breakdown ---- */
+
+.category-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+
+.category-row__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.category-row__name { font-weight: 500; color: var(--ink-soft); }
+.category-row__amount { font-variant-numeric: tabular-nums; }
+.category-row__percent { color: var(--ink-faint); font-size: 0.8rem; margin-left: 0.4rem; }
+
+.bar-track {
+    height: 8px;
+    background: var(--border-soft);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar { height: 100%; border-radius: 999px; background: var(--ink-faint); }
+
+.bar--bills { background: var(--ink-soft); }
+.bar--food { background: var(--accent-2); }
+.bar--transport { background: var(--info); }
+.bar--health { background: var(--accent); }
+.bar--entertainment { background: var(--plum); }
+.bar--shopping { background: var(--danger); }
+.bar--other { background: var(--ink-faint); }
+
+/* ---- Transaction table ---- */
+
+.table-scroll { overflow-x: auto; }
+
+.history-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+.history-table th {
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    padding: 0 0.75rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.history-table tbody tr:last-child td { border-bottom: none; }
+.history-table tbody tr:hover { background: var(--paper); }
+
+.history-table__date { color: var(--ink-muted); white-space: nowrap; }
+
+.history-table th.history-table__amount,
+.history-table td.history-table__amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.history-table td.history-table__amount { font-weight: 500; }
+
+/* ---- Category badges ---- */
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+}
+
+.badge--food { background: var(--accent-2-light); color: var(--accent-2); }
+.badge--transport { background: var(--info-light); color: var(--info); }
+.badge--health { background: var(--accent-light); color: var(--accent); }
+.badge--entertainment { background: var(--plum-light); color: var(--plum); }
+.badge--shopping { background: var(--danger-light); color: var(--danger); }
+
+/* ---- Focus ---- */
+
+.profile-page a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 900px) {
+    .profile-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .profile-page { padding: 1rem; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem 1rem;
+    }
+    .profile-card__meta { justify-content: center; }
+    .panel { padding: 1.25rem 1rem; }
+}

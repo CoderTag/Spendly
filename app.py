@@ -3,7 +3,17 @@ import sqlite3
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 
-from database.db import authenticate_user, create_user, get_db, init_db, seed_db
+from database.db import (
+    authenticate_user,
+    create_user,
+    get_category_breakdown,
+    get_db,
+    get_recent_transactions,
+    get_summary_stats,
+    get_user_by_id,
+    init_db,
+    seed_db,
+)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
@@ -11,45 +21,6 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 with app.app_context():
     init_db()
     seed_db()
-
-
-# ------------------------------------------------------------------ #
-# Placeholder profile data — hardcoded until the profile is wired to  #
-# the database in Step 5                                              #
-# ------------------------------------------------------------------ #
-
-PROFILE_USER = {
-    "name": "Demo User",
-    "email": "demo@spendly.com",
-    "member_since": "January 2026",
-}
-
-PROFILE_TRANSACTIONS = [
-    {"date": "25 Nov 2026", "description": "Dinner out", "category": "Food", "amount": 32.75},
-    {"date": "20 Nov 2026", "description": "Miscellaneous", "category": "Other", "amount": 15.00},
-    {"date": "15 Nov 2026", "description": "New headphones", "category": "Shopping", "amount": 89.99},
-    {"date": "12 Nov 2026", "description": "Movie night", "category": "Entertainment", "amount": 25.00},
-    {"date": "08 Nov 2026", "description": "Pharmacy", "category": "Health", "amount": 60.00},
-    {"date": "05 Nov 2026", "description": "Metro card top-up", "category": "Transport", "amount": 30.00},
-    {"date": "03 Nov 2026", "description": "Groceries", "category": "Food", "amount": 45.50},
-    {"date": "01 Nov 2026", "description": "Monthly rent share", "category": "Bills", "amount": 1200.00},
-]
-
-PROFILE_CATEGORIES = [
-    {"name": "Bills", "total": 1200.00, "percent": 80},
-    {"name": "Shopping", "total": 89.99, "percent": 6},
-    {"name": "Food", "total": 78.25, "percent": 5},
-    {"name": "Health", "total": 60.00, "percent": 4},
-    {"name": "Transport", "total": 30.00, "percent": 2},
-    {"name": "Entertainment", "total": 25.00, "percent": 2},
-    {"name": "Other", "total": 15.00, "percent": 1},
-]
-
-PROFILE_STATS = {
-    "total_spent": 1498.24,
-    "transaction_count": len(PROFILE_TRANSACTIONS),
-    "top_category": "Bills",
-}
 
 
 # ------------------------------------------------------------------ #
@@ -157,14 +128,25 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    if not session.get("user_id"):
+    user_id = session.get("user_id")
+    if not user_id:
         return redirect(url_for("login"))
+
+    user = get_user_by_id(user_id)
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    transactions = get_recent_transactions(user_id)
+    stats = get_summary_stats(user_id)
+    categories = get_category_breakdown(user_id)
+
     return render_template(
         "profile.html",
-        user=PROFILE_USER,
-        stats=PROFILE_STATS,
-        transactions=PROFILE_TRANSACTIONS,
-        categories=PROFILE_CATEGORIES,
+        user=user,
+        stats=stats,
+        transactions=transactions,
+        categories=categories,
     )
 
 

@@ -36,6 +36,31 @@
         <a href="{{ url_for('logout') }}" class="btn-ghost profile-card__action">Sign out</a>
     </header>
 
+    <form class="filter-bar" method="get" action="{{ url_for('profile') }}">
+        <div class="filter-bar__field">
+            <label for="date_from">From</label>
+            <input type="date" id="date_from" name="date_from" value="{{ date_from }}">
+        </div>
+        <div class="filter-bar__field">
+            <label for="date_to">To</label>
+            <input type="date" id="date_to" name="date_to" value="{{ date_to }}">
+        </div>
+        <button type="submit" class="btn-primary filter-bar__apply">Apply</button>
+        <a href="{{ url_for('profile') }}" class="btn-ghost filter-bar__clear">Clear</a>
+        <div class="filter-bar__presets">
+            {% for p in presets %}
+            <a class="filter-chip{% if p.date_from == date_from and p.date_to == date_to %} filter-chip--active{% endif %}"
+               href="{{ url_for('profile', date_from=p.date_from, date_to=p.date_to) }}">{{ p.label }}</a>
+            {% endfor %}
+        </div>
+    </form>
+    {% if filter_error %}
+    <p class="filter-error" role="alert">{{ filter_error }}</p>
+    {% endif %}
+    {% if filter_active %}
+    <p class="filter-range">Showing: {{ range_label }}</p>
+    {% endif %}
+
     <div class="stat-grid">
         <article class="stat-card">
             <span class="stat-card__icon">{{ icon('wallet') }}</span>
@@ -74,7 +99,7 @@
                 {% endfor %}
             </ul>
             {% else %}
-            <p class="empty-state">No spending yet. Categories will appear here.</p>
+            <p class="empty-state">{% if filter_active %}No expenses in this date range.{% else %}No spending yet. Categories will appear here.{% endif %}</p>
             {% endif %}
         </section>
 
@@ -104,7 +129,7 @@
                 </table>
             </div>
             {% else %}
-            <p class="empty-state">No transactions yet. Your expenses will show up here.</p>
+            <p class="empty-state">{% if filter_active %}No expenses in this date range.{% else %}No transactions yet. Your expenses will show up here.{% endif %}</p>
             {% endif %}
         </section>
     </div>

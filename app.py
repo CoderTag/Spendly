@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from datetime import date, datetime, timedelta
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 
@@ -36,6 +37,52 @@ def _validate_registration(name, email, password):
     if len(password) < 8:
         return "Password must be at least 8 characters."
     return None
+
+
+def _parse_date_range(raw_from, raw_to):
+    """Validate the date filter. Returns (date_from, date_to, error)."""
+    values = []
+    for raw in (raw_from, raw_to):
+        raw = (raw or "").strip()
+        if not raw:
+            values.append(None)
+            continue
+        try:
+            parsed = datetime.strptime(raw, "%Y-%m-%d").date()
+        except ValueError:
+            return None, None, "Invalid date \u2014 showing all expenses."
+        values.append(parsed.isoformat())
+    date_from, date_to = values
+    if date_from and date_to and date_from > date_to:
+        return None, None, "Start date must be on or before end date."
+    return date_from, date_to, None
+
+
+def _build_presets():
+    today = date.today()
+    ranges = [
+        ("This month", today.replace(day=1)),
+        ("Last 30 days", today - timedelta(days=29)),
+        ("Last 90 days", today - timedelta(days=89)),
+        ("This year", today.replace(month=1, day=1)),
+    ]
+    return [
+        {"label": label, "date_from": start.isoformat(), "date_to": today.isoformat()}
+        for label, start in ranges
+    ]
+
+
+def _format_range_label(date_from, date_to):
+    def fmt(value):
+        return datetime.strptime(value, "%Y-%m-%d").strftime("%d %b %Y").lstrip("0")
+
+    if date_from and date_to:
+        return f"{fmt(date_from)} \u2013 {fmt(date_to)}"
+    if date_from:
+        return f"From {fmt(date_from)}"
+    if date_to:
+        return f"Until {fmt(date_to)}"
+    return ""
 
 
 # ------------------------------------------------------------------ #
@@ -137,9 +184,15 @@ def profile():
         session.clear()
         return redirect(url_for("login"))
 
-    transactions = get_recent_transactions(user_id)
-    stats = get_summary_stats(user_id)
-    categories = get_category_breakdown(user_id)
+    date_from, date_to, filter_error = _parse_date_range(
+        request.args.get("date_from"), request.args.get("date_to")
+    )
+
+    transactions = get_recent_transactions(
+        user_id, date_from=date_from, date_to=date_to
+    )
+    stats = get_summary_stats(user_id, date_from=date_from, date_to=date_to)
+    categories = get_category_breakdown(user_id, date_from=date_from, date_to=date_to)
 
     return render_template(
         "profile.html",
@@ -147,6 +200,12 @@ def profile():
         stats=stats,
         transactions=transactions,
         categories=categories,
+        date_from=date_from or "",
+        date_to=date_to or "",
+        filter_active=bool(date_from or date_to),
+        filter_error=filter_error,
+        range_label=_format_range_label(date_from, date_to),
+        presets=_build_presets(),
     )
 
 

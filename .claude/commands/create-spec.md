@@ -3,17 +3,14 @@ description: Create a spec file and feature branch for the next Spendly step
 argument-hint: "Step number and feature name e.g. 2 registration"
 allowed-tools: Read, Write, Glob, Bash(git:*)
 ---
-You are a senior developer spinning up a new feature for the
-Spendly expense tracker. Always follow the rules in CLAUDE.md.
+You are a senior developer spinning up a new feature for the Spendly expense tracker. Always follow the rules in CLAUDE.md.
 
 User input: $ARGUMENTS
 
 ## Step 1 — Check working directory is clean
 
-Run `git status` and check for uncommitted, unstaged, or
-untracked files. If any exist, stop immediately and tell
-the user to commit or stash changes before proceeding.
-DO NOT CONTINUE until the working directory is clean.
+Run `git status` and check for uncommitted, unstaged, or untracked files. If any exist, stop immediately and tell
+the user to commit or stash changes before proceeding.DO NOT CONTINUE until the working directory is clean.
 
 ## Step 2 — Parse the arguments
 
@@ -33,13 +30,11 @@ From $ARGUMENTS extract:
 
    - Example: `feature/registration`
 
-If you cannot infer these from $ARGUMENTS, ask the user
-to clarify before proceeding.
+If you cannot infer these from $ARGUMENTS, ask the user to clarify before proceeding.
 
 ## Step 3 — Check branch name is not taken
 
-Run `git branch` to list existing branches.
-If `branch_name` is already taken, append a number:
+Run `git branch` to list existing branches. If `branch_name` is already taken, append a number:
 `feature/registration-01`, `feature/registration-02` etc.
 
 ## Step 4 — Switch to main and pull latest
@@ -68,8 +63,7 @@ Read these files before writing the spec:
 - `database/db.py` — existing schema and functions
 - All files in `.claude/specs/` — avoid duplicating existing specs
 
-Check `CLAUDE.md` to confirm the requested step is not already
-marked complete. If it is, warn the user and stop.
+Check `CLAUDE.md` to confirm the requested step is not already marked complete. If it is, warn the user and stop.
 
 ## Step 7 — Write the spec
 
@@ -81,8 +75,7 @@ Generate a spec document with this exact structure:
 
 ## Overview
 
-One paragraph describing what this feature does and why
-it exists at this stage of the Spendly roadmap.
+One paragraph describing what this feature does and why it exists at this stage of the Spendly roadmap.
 
 ## Depends on
 

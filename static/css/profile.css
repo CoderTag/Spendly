@@ -228,6 +228,81 @@
 
 /* ---- Responsive ---- */
 
+/* ---------- Date filter ---------- */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem 1rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.filter-bar__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+}
+
+.filter-bar__field input {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 0.45rem 0.6rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.filter-bar__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    flex-basis: 100%;
+}
+
+.filter-chip {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.75rem;
+    color: var(--ink-soft);
+    background: var(--paper-warm);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+}
+
+.filter-chip:hover,
+.filter-chip--active {
+    color: var(--accent);
+    background: var(--accent-light);
+    border-color: var(--accent);
+}
+
+.filter-error {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+    color: var(--danger);
+    background: var(--danger-light);
+    border-radius: var(--radius-sm);
+}
+
+.filter-range {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+    .filter-bar__field { flex: 1 1 40%; }
+    .filter-bar__field input { width: 100%; }
+}
+
 @media (max-width: 900px) {
     .profile-grid { grid-template-columns: 1fr; }
 }
